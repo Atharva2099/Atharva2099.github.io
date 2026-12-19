@@ -1,0 +1,62 @@
+<!-- 404.html — GitHub Pages serves this for any missing path, so every URL here is absolute -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>page not found · atharva walawalkar</title>
+<meta name="robots" content="noindex">
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('theme-v2'); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light'));
+})();
+</script>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Lora&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=404" rel="stylesheet">
+<style>
+:root {
+  --paper: #F1E6CF; --ink: #1E1B18; --ink-3: #6B6255; --red: #D9412B;
+  --hl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'%3E%3Cpath d='M1 8 C18 4 38 7 58 4 S88 5 99 7 L98 18 C80 21 61 17 41 20 S12 19 2 18 Z' fill='%23E0A93B' fill-opacity='.38'/%3E%3Cpath d='M3 10 C24 7 44 10 66 7 S90 9 97 10 L96 17 C74 19 52 16 32 19 S10 18 4 17 Z' fill='%23D9412B' fill-opacity='.16'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] {
+  --paper: #1B1915; --ink: #EDE3CC; --ink-3: #A69D8C; --red: #E5553F;
+  --hl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'%3E%3Cpath d='M1 8 C18 4 38 7 58 4 S88 5 99 7 L98 18 C80 21 61 17 41 20 S12 19 2 18 Z' fill='%23EDB94A' fill-opacity='.28'/%3E%3Cpath d='M3 10 C24 7 44 10 66 7 S90 9 97 10 L96 17 C74 19 52 16 32 19 S10 18 4 17 Z' fill='%23E5553F' fill-opacity='.2'/%3E%3C/svg%3E");
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { min-height: 100%; background: var(--paper); }
+body {
+  display: grid; place-items: center; min-height: 100vh; padding: 24px;
+  font-family: 'Lora', Georgia, serif; color: var(--ink); -webkit-font-smoothing: antialiased;
+}
+main { max-width: 32rem; }
+h1 { position: relative; display: inline-block; isolation: isolate; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 88px; line-height: 1; }
+h1::after {
+  content: ''; position: absolute; z-index: -1; left: -8px; right: -8px; bottom: .05em; height: .5em;
+  background: var(--hl) no-repeat 0 0 / 100% 100%;
+}
+p { margin-top: 22px; font-size: 18px; line-height: 1.75; }
+a {
+  display: inline-block; margin-top: 22px; padding: 0 .22em; margin-left: -.22em;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: .04em;
+  color: var(--ink); text-decoration: none;
+  background: var(--hl) no-repeat 0 60% / 0% 100%; transition: background-size .38s cubic-bezier(.3, .7, .3, 1);
+}
+a:hover, a:focus-visible { background-size: 100% 100%; }
+a:focus-visible { outline: 2px dashed var(--red); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>404</h1>
+  <p>this page doesn't exist, or it moved. everything i've worked on is on the home page.</p>
+  <a href="/">&larr; back to atharva2099.github.io</a>
+</main>
+</body>
+</html>

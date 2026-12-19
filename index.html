@@ -12,7 +12,33 @@
 <meta property="og:description" content="ai research · post-training · alignment — rl, interpretability, and making model behavior more legible and more steerable.">
 <meta property="og:url" content="https://atharva2099.github.io/">
 <meta property="og:site_name" content="atharva walawalkar">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://atharva2099.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A watercolor of Mt. Tam above a sea of fog, with a painted portrait and the name atharva walawalkar">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Atharva Walawalkar",
+  "alternateName": "अथर्व वालावलकर",
+  "url": "https://atharva2099.github.io/",
+  "email": "mailto:atharvawal27@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "San Francisco", "addressRegion": "CA", "addressCountry": "US" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "San Francisco State University" },
+    { "@type": "CollegeOrUniversity", "name": "Pimpri Chinchwad College of Engineering" }
+  ],
+  "knowsAbout": ["post-training", "alignment", "mechanistic interpretability", "reinforcement learning"],
+  "sameAs": [
+    "https://github.com/Atharva2099",
+    "https://www.linkedin.com/in/atharva-w-b0035b214/",
+    "https://huggingface.co/Atharva2099",
+    "https://scholar.google.com/citations?user=GWK_97AAAAAJ"
+  ]
+}
+</script>
 <!-- theme init before first paint — no light flash for dark-mode users -->
 <script>
 (function () {
@@ -25,7 +51,10 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<!-- display faces, subset to the letters they draw: the name (both scripts), section titles, "let's talk."
+     if a heading gains a new letter, add it to text= or it falls back to the system font -->
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Tiro+Devanagari+Marathi&display=swap&text=aehklrstvw'.%20ABCDEIJLNOPRSTUX%E0%A4%85%E0%A4%A5%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B2%E0%A4%95" rel="stylesheet">
 <style>
 
 /* ═══════════════════════════════════════════
@@ -51,7 +80,7 @@
   --f-serif:   'Fraunces', Georgia, serif;
   --f-body:    'Lora', Georgia, serif;
   --f-mono:    'IBM Plex Mono', ui-monospace, monospace;
-  --f-deva:    'Tiro Devanagari Hindi', serif;
+  --f-deva:    'Tiro Devanagari Marathi', serif;
 }
 
 [data-theme="dark"] {
@@ -130,7 +159,7 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
 /* ═══════════════════════════════════════════
    LINKS — watercolor highlighter on hover / focus / press
    ═══════════════════════════════════════════ */
-.social-row a, .entry-title a.tl, .entry-links a, .entry-body a, .contact-email {
+.social-row a, .entry-title a.tl, .entry-links a, .entry-body a, .contact-email, a.pub-title {
   padding: 0 .22em; margin: 0 -.22em;
   background-image: var(--hl);
   background-repeat: no-repeat;
@@ -140,12 +169,12 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .social-row a:focus-visible, .entry-title a.tl:focus-visible, .entry-links a:focus-visible,
-.entry-body a:focus-visible, .contact-email:focus-visible,
+.entry-body a:focus-visible, .contact-email:focus-visible, a.pub-title:focus-visible, a.pub-title:active,
 .social-row a:active, .entry-title a.tl:active, .entry-links a:active,
 .entry-body a:active, .contact-email:active { background-size: 100% 100%; }
 @media (hover: hover) {
   .social-row a:hover, .entry-title a.tl:hover, .entry-links a:hover,
-  .entry-body a:hover, .contact-email:hover { background-size: 100% 100%; }
+  .entry-body a:hover, .contact-email:hover, a.pub-title:hover { background-size: 100% 100%; }
 }
 
 /* ═══════════════════════════════════════════
@@ -262,6 +291,7 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
 .section:nth-of-type(4) { animation-delay: .29s; }
 .section:nth-of-type(5) { animation-delay: .36s; }
 .section:nth-of-type(6) { animation-delay: .43s; }
+.section:nth-of-type(7) { animation-delay: .5s; }
 
 .section-head { margin-bottom: 30px; }
 .section-title {
@@ -275,7 +305,7 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
   left: -6px; right: -6px; bottom: .05em; height: .55em;
   background: var(--hl) no-repeat 0 0 / 100% 100%;
 }
-#projects .section-title::after, #education .section-title::after { background-image: var(--hl2); }
+#projects .section-title::after, #publications .section-title::after, #education .section-title::after { background-image: var(--hl2); }
 
 /* ═══════════════════════════════════════════
    ENTRIES
@@ -336,6 +366,18 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
   margin-top: 16px; font-family: var(--f-mono); font-size: 13px;
   color: var(--ink); letter-spacing: .04em; line-height: 2.1;
 }
+
+/* ═══════════════════════════════════════════
+   PUBLICATIONS — compact list, one citation per item
+   ═══════════════════════════════════════════ */
+.pubs { list-style: none; }
+.pubs li + li { margin-top: 18px; }
+.pub-title { font-family: var(--f-serif); font-size: 18px; line-height: 1.4; color: var(--ink); }
+.pubs .entry-meta { margin-top: 4px; }
+.pubs .pub-note { margin-top: 0; }
+.pubs b { font-weight: 500; color: var(--ink); }
+a.pub-title:focus-visible .arr { transform: translate(2px, -2px); }
+@media (hover: hover) { a.pub-title:hover .arr { transform: translate(2px, -2px); } }
 
 /* ═══════════════════════════════════════════
    EDUCATION
@@ -455,26 +497,11 @@ footer {
 <!-- HERO -->
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-bio">I am really curious about why models inherit human flaws like sycophancy, political bias, and lying. I spend my time tinkering with mechanistic interpretability and post-training to figure out how these habits form internally and how we can detect when a model is just telling us what we want to hear.</p>
-    <p class="hero-bio">Outside of projects, I take abstract photographs, read manga and light sci-fi novels, and will argue that One Piece is a masterpiece.</p>
+    <p class="hero-bio">I want to understand what's actually going on inside models. Most of my research looks at why they regress or stop generalizing during training, and whether we can develop post-training methods that bring lost capabilities back or keep them from slipping. I'm looking for research roles in mechanistic interpretability, AI safety and post-training.</p>
+    <p class="hero-bio">I spend my free time on Twitter and forums like LessWrong arguing about pointless things. I enjoy sci-fi and was once ranked top 10 globally in Marvel trivia.</p>
     <nav class="social-row" aria-label="links">
       <a href="mailto:atharvawal27@gmail.com">email</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/" target="_blank" rel="noopener">github</a> <span class="sep">&middot;</span> <a href="https://www.linkedin.com/in/atharva-w-b0035b214/" target="_blank" rel="noopener">linkedin</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/Atharva2099" target="_blank" rel="noopener">hf</a> <span class="sep">&middot;</span> <a href="https://scholar.google.com/citations?user=GWK_97AAAAAJ&amp;hl=en" target="_blank" rel="noopener">scholar</a> <span class="sep">&middot;</span> <a href="https://atharva2099.github.io/280CharsArentEnough/" target="_blank" rel="noopener">blog</a> <span class="sep">&middot;</span> <a href="https://www.goodreads.com/user/show/200715372-reader" target="_blank" rel="noopener">goodreads</a>
     </nav>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="section" id="experience">
-  <div class="section-head"><h2 class="section-title">EXPERIENCE</h2></div>
-
-  <div class="entry">
-    <h3 class="entry-title">applied ai intern, chewy</h3>
-    <div class="entry-meta">internship &middot; summer 2025</div>
-    <ul class="entry-body">
-      <li>built a Neo4j graph memory layer over 4.5B clickstream events so downstream agents could retrieve user context in under 50ms instead of re-deriving it from raw logs every time.</li>
-      <li>built an autonomous diagnostic agent that detected ad campaign anomalies and pushed root causes into marketing workflows.</li>
-      <li>shipped a hybrid personalization engine for the homepage with sub-50ms rerank latency.</li>
-    </ul>
   </div>
 </section>
 
@@ -484,7 +511,23 @@ footer {
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">01</span><a class="tl" href="https://medium.com/@atharva2099/are-political-probes-polyglots-58c1fe462183" target="_blank" rel="noopener">cross-lingual representation geometry and layerwise probing<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <h3 class="entry-title"><span class="num">01</span><a class="tl" href="https://github.com/Atharva2099/AI-safety-Research/tree/main/src/pythia-neuron-growth" target="_blank" rel="noopener">patching math back into olmicro<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <div class="entry-meta">mechanistic interpretability &middot; independent study &middot; dec 2026</div>
+    <ul class="entry-body">
+      <li>olmicro-1.4b gets worse at grade-school math in its last training stage, the one that extends its context window: GSM8K falls from 59.0% to 50.0% on the full test set. i wanted to find where in the network that ability went.</li>
+      <li>swapping layers between checkpoints narrowed it to the MLPs in the first four layers. i then searched for individual neurons to copy back from the earlier checkpoint, using the grafting approach from <a href="https://arxiv.org/abs/2302.06600" target="_blank" rel="noopener">Panigrahi et al. 2023</a>.</li>
+      <li>copying back 8,192 neurons, about 2% of the weights, recovers nearly all of the drop (58.4%). a second search with a different seed and different training problems reproduced it. MMLU, HellaSwag and passkey retrieval out to 62k tokens held; variable tracking dipped for the second search's graft.</li>
+      <li>the search target mattered: neurons chosen to match the earlier checkpoint's predictions worked, while neurons chosen to maximize the likelihood of the correct solution did nothing. a follow-up asking whether specific mistakes travel with the donor checkpoint ended as a preliminary negative result.</li>
+    </ul>
+    <div class="entry-links">
+      <a href="https://github.com/Atharva2099/AI-safety-Research/tree/main/src/pythia-neuron-growth" target="_blank" rel="noopener">code</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/AI-safety-Research/blob/main/docs/neuron-growth-plan.md" target="_blank" rel="noopener">notes</a>
+    </div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-main">
+    <h3 class="entry-title"><span class="num">02</span><a class="tl" href="https://medium.com/@atharva2099/are-political-probes-polyglots-58c1fe462183" target="_blank" rel="noopener">cross-lingual representation geometry and layerwise probing<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
     <div class="entry-meta">mechanistic interpretability &middot; 2026</div>
     <ul class="entry-body">
       <li>i wanted to explore whether models have a shared representation for political ideas across different architectures, languages, and layers.</li>
@@ -500,7 +543,21 @@ footer {
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">02</span><a class="tl" href="https://medium.com/@atharva2099/how-i-turned-competitive-pokemon-into-an-rl-environment-for-llms-176cdf40b010" target="_blank" rel="noopener">wolfeclick: pok&eacute;mon rl with grpo<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <h3 class="entry-title"><span class="num">03</span><a class="tl" href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener">pivotrl: pivot-weighted reasoning distillation<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <div class="entry-meta">reasoning post-training &middot; ongoing 2026</div>
+    <ul class="entry-body">
+      <li>not all tokens in a reasoning trace are equally worth learning from. i detect high-loss pivot points in Kimi K2.5 traces and up-weight them when distilling into Gemma 4.</li>
+      <li>uniform SFT on reasoning traces dropped GSM8K from 85.5% to 74.5%. pivot-weighted SFT recovered it to 80%. the null result is the point: naive distillation on reasoning traces actively hurts, which isn't obvious from the literature.</li>
+    </ul>
+    <div class="entry-links">
+      <a href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener">code</a>
+    </div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-main">
+    <h3 class="entry-title"><span class="num">04</span><a class="tl" href="https://medium.com/@atharva2099/how-i-turned-competitive-pokemon-into-an-rl-environment-for-llms-176cdf40b010" target="_blank" rel="noopener">wolfeclick: pok&eacute;mon rl with grpo<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
     <div class="entry-meta">rl for games &middot; mar 2026</div>
     <ul class="entry-body">
       <li>i wanted to train LLMs for long-horizon reasoning under hidden information. Pok&eacute;mon fits: you don't see the full opponent team, and a decision on turn two still matters at turn fifteen.</li>
@@ -515,8 +572,8 @@ footer {
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">03</span><a class="tl" href="https://github.com/Shreyas-Yadav/Live-Caster" target="_blank" rel="noopener">commentator: real-time ai game caster<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="cred">3rd &middot; $20k</span></h3>
-    <div class="entry-meta">multimodal voice agent &middot; google gemini &middot; dec 2025</div>
+    <h3 class="entry-title"><span class="num">05</span><a class="tl" href="https://github.com/Shreyas-Yadav/Live-Caster" target="_blank" rel="noopener">commentator: real-time ai game caster<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="cred">3rd place &middot; $20k</span></h3>
+    <div class="entry-meta">multimodal voice agent &middot; google gemini 3 hackathon &middot; dec 2025</div>
     <ul class="entry-body">
       <li>most ai commentary tools just caption everything. the real job is knowing what's worth saying, not describing what happened.</li>
       <li>built an event detector that only fires when something meaningful changes, reduced latency from 15s to 7s.</li>
@@ -524,20 +581,6 @@ footer {
     </ul>
     <div class="entry-links">
       <a href="https://github.com/Shreyas-Yadav/Live-Caster" target="_blank" rel="noopener">code</a>
-    </div>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="entry-main">
-    <h3 class="entry-title"><span class="num">04</span><a class="tl" href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener">pivotrl: pivot-weighted reasoning distillation<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
-    <div class="entry-meta">reasoning post-training &middot; ongoing 2026</div>
-    <ul class="entry-body">
-      <li>not all tokens in a reasoning trace are equally worth learning from. i detect high-loss pivot points in Kimi K2.5 traces and up-weight them when distilling into Gemma 4.</li>
-      <li>uniform SFT on reasoning traces dropped GSM8K from 85.5% to 74.5%. pivot-weighted SFT recovered it to 80%. the null result is the point: naive distillation on reasoning traces actively hurts, which isn't obvious from the literature.</li>
-    </ul>
-    <div class="entry-links">
-      <a href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener">code</a>
     </div>
     </div>
   </div>
@@ -549,39 +592,48 @@ footer {
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">01</span>adaptive roi selection for remote heart-rate sensing<span class="cred">in progress</span></h3>
-    <div class="entry-meta">masters thesis &middot; BIDAL lab, sf state &middot; aug 2025&ndash;present</div>
+    <h3 class="entry-title"><span class="num">01</span>adaptive roi selection for remote heart-rate sensing<span class="cred">defended</span></h3>
+    <div class="entry-meta">masters thesis &middot; BIDAL lab, sf state &middot; aug 2025&ndash;dec 2026</div>
     <ul class="entry-body">
-      <li>can a learned policy choose <em>where</em> on the face to read heart rate from as motion and lighting change, instead of relying on a fixed region? details and results after publication.</li>
+      <li>can a learned policy choose <em>where</em> on the face to read heart rate from as motion and lighting change, instead of relying on a fixed region? defended in december 2026; details and results will follow publication.</li>
     </ul>
     </div>
   </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="section" id="publications">
+  <div class="section-head"><h2 class="section-title">PUBLICATIONS</h2></div>
+  <ul class="pubs">
+    <li>
+      <a class="pub-title" href="https://openreview.net/forum?id=hlLIpJfLZD" target="_blank" rel="noopener">remote sympathetic arousal estimation from facial video: zero-shot transfer across stressor and sensor types<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="entry-meta">m. vazeer shah, <b>a. walawalkar</b>, m. j. hagan, k. okada &middot; ieee bhi 2026 &middot; accepted</div>
+    </li>
+    <li>
+      <a class="pub-title" href="https://pubs.aip.org/aip/acp/article-abstract/3475/1/030004/3388136/Rainfall-data-assisted-flood-alert-system-using" target="_blank" rel="noopener">rainfall data assisted flood alert system using deep learning and iot<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="entry-meta">s. khatri, p. k. rajani, r. mathew, <b>a. walawalkar</b>, p. patil &middot; aip conference proceedings 3475, 030004 (2026)</div>
+      <div class="entry-meta pub-note">bachelors thesis &middot; also filed as indian patent application 202421045867 (published sep 2024, not granted)</div>
+    </li>
+    <li>
+      <a class="pub-title" href="https://ijisae.org/index.php/IJISAE/article/view/5232" target="_blank" rel="noopener">a comparative analysis of machine learning techniques for detecting credit card fraud<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="entry-meta">p. k. rajani, r. mathew, <b>a. walawalkar</b>, p. patil, u. shirode, a. gaadhe &middot; ijisae 12(3), 146&ndash;153 (2024)</div>
+    </li>
+  </ul>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-head"><h2 class="section-title">EXPERIENCE</h2></div>
 
   <div class="entry">
-    <div class="entry-main">
-    <h3 class="entry-title"><span class="num">02</span><a class="tl" href="https://pubs.aip.org/aip/acp/article-abstract/3475/1/030004/3388136/Rainfall-data-assisted-flood-alert-system-using" target="_blank" rel="noopener">edge-ai flood alert system<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="cred">provisional patent</span></h3>
-    <div class="entry-meta">bachelors thesis &middot; indian meteorological department &middot; 2024</div>
+    <h3 class="entry-title">ai innovator intern, chewy</h3>
+    <div class="entry-meta">internship &middot; bellevue, wa &middot; summer 2025</div>
     <ul class="entry-body">
-      <li>flood-prone areas in India often don't have reliable internet, so a cloud-dependent alert system is useless to the people who need it most. the whole thing had to run offline.</li>
-      <li>trained an encoder-decoder LSTM on 45 years of hourly rainfall data (1979&ndash;2024) across three Mumbai neighborhoods (Matunga East, Byculla, Dahisar), ~400k records each. MAE around 0.17 across all three. deployed as TFLite on a Raspberry Pi 4 behind a FastAPI backend; a Flutter app uses haversine on GPS to route users to the nearest model. alerts go out over local WLAN, no internet required.</li>
+      <li>designed a Neo4j user-memory layer over 4.5B+ clickstream events, so recommendation and personalization agents could retrieve user context in under 50ms instead of re-deriving it from raw logs.</li>
+      <li>built Ad-Visor on top of it, a prototype agent that reasons and critiques its own findings to flag ad campaign anomalies and their likely causes.</li>
+      <li>prototyped a homepage that reorganizes itself around inferred intent, combining heuristic filtering with LLM intent analysis.</li>
+      <li>presented to 50+ employees and senior leaders; our team finished runner-up in the program's final competition.</li>
     </ul>
-    <div class="entry-links">
-      <a href="https://pubs.aip.org/aip/acp/article-abstract/3475/1/030004/3388136/Rainfall-data-assisted-flood-alert-system-using" target="_blank" rel="noopener">paper</a>
-    </div>
-    </div>
-  </div>
-
-  <div class="entry">
-    <div class="entry-main">
-    <h3 class="entry-title"><span class="num">03</span><a class="tl" href="https://ijisae.org/index.php/IJISAE/article/view/5232" target="_blank" rel="noopener">credit card fraud detection on imbalanced data<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="cred">published</span></h3>
-    <div class="entry-meta">publication &middot; 2023</div>
-    <ul class="entry-body">
-      <li>compared XGBoost, random forest, SVM, and logistic regression on highly imbalanced transaction datasets. the result that actually mattered wasn't which algorithm won. it was that the class-imbalance handling strategy created larger performance swings across method families than the model choice itself.</li>
-    </ul>
-    <div class="entry-links">
-      <a href="https://ijisae.org/index.php/IJISAE/article/view/5232" target="_blank" rel="noopener">paper</a>
-    </div>
-    </div>
   </div>
 </section>
 
@@ -595,8 +647,8 @@ footer {
       <div class="edu-detail">4.0 &middot; dec 2026</div>
     </div>
     <div class="edu-card">
-      <div class="edu-degree">b.tech electronics and communication</div>
-      <div class="edu-school">pune university</div>
+      <div class="edu-degree">b.tech electronics and telecommunication</div>
+      <div class="edu-school">pccoe, pune university</div>
       <div class="edu-detail">2024</div>
     </div>
   </div>
@@ -920,36 +972,65 @@ function initWatercolor(opts) {
     if (document.startViewTransition && !still) document.startViewTransition(apply); else apply();
   });
 
+  // with no saved choice, follow the system theme when it changes (e.g. at sunset)
+  if (window.matchMedia) {
+    var sys = matchMedia('(prefers-color-scheme: dark)');
+    var onSys = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme-v2'); } catch (x) {}
+      if (saved) return;
+      root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+      modeBtn.setAttribute('aria-pressed', e.matches ? 'true' : 'false');
+    };
+    if (sys.addEventListener) sys.addEventListener('change', onSys); else if (sys.addListener) sys.addListener(onSys);
+  }
+
   /* ── footer year ── */
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
-  /* ── name typing animation (alternates latin / devanagari) ── */
+  /* ── name typing: marathi first, then english, once; hovering or tapping the name replays it ── */
   (function brandType() {
     var el = document.getElementById('brandName');
     if (!el) return;
     // respect prefers-reduced-motion: leave the static name in place
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var words = ['atharva walawalkar', el.dataset.alt || 'अथर्व वालावलकर'];
-    var speed = 58;
-    var wi = 0;
+    var EN = 'atharva walawalkar', MR = el.dataset.alt || 'अथर्व वालावलकर';
+    var speed = 58, busy = false;
+    // split into characters as a reader sees them, so conjuncts like र्व never show half-typed
+    var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('mr', { granularity: 'grapheme' }) : null;
+    function chars(w) { return seg ? Array.from(seg.segment(w), function (s) { return s.segment; }) : Array.from(w); }
 
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-    function render(text, blink) {
-      el.innerHTML = '<span class="brand-text' + (wi ? ' deva' : '') + '"' + (wi ? ' lang="hi"' : '') + '></span><span class="caret' + (blink ? ' blink' : '') + '"></span>';
+    function render(text, deva, caret) {
+      el.innerHTML = '<span class="brand-text' + (deva ? ' deva' : '') + '"' + (deva ? ' lang="mr"' : '') + '></span>' + (caret ? '<span class="caret' + (caret === 'blink' ? ' blink' : '') + '"></span>' : '');
       el.querySelector('.brand-text').textContent = text;
     }
-
-    async function loop() {
-      while (true) {
-        var w = words[wi];
-        for (let i = 1; i <= w.length; i++) { render(w.slice(0, i), false); await sleep(speed); }
-        render(w, true);
-        await sleep(2000);
-        for (let i = w.length; i >= 0; i--) { render(w.slice(0, i), false); await sleep(speed / 2); }
-        wi = (wi + 1) % words.length;
-      }
+    async function type(w, deva) {
+      var c = chars(w);
+      for (var i = 1; i <= c.length; i++) { render(c.slice(0, i).join(''), deva, 'on'); await sleep(speed); }
     }
-    loop();
+    async function erase(w, deva) {
+      var c = chars(w);
+      for (var i = c.length - 1; i >= 0; i--) { render(c.slice(0, i).join(''), deva, 'on'); await sleep(speed / 2); }
+    }
+
+    async function play(first) {
+      if (busy) return;
+      busy = true;
+      if (!first) await erase(EN, false);
+      await type(MR, true);
+      render(MR, true, 'blink'); await sleep(1600);
+      await erase(MR, true);
+      await type(EN, false);
+      render(EN, false, 'blink'); await sleep(1200);
+      render(EN, false, '');
+      busy = false;
+    }
+
+    render('', false, 'on');
+    play(true);
+    el.addEventListener('mouseenter', function () { play(false); });
+    el.addEventListener('click', function () { play(false); });
   })();
 })();
 </script>
