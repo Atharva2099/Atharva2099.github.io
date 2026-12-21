@@ -516,7 +516,7 @@ footer {
     <p class="hero-bio">I want to understand what's actually going on inside models. Most of my research looks at why they regress or stop generalizing during training, and whether we can develop post-training methods that bring lost capabilities back or keep them from slipping. I'm looking for research roles in mechanistic interpretability, AI safety and post-training.</p>
     <p class="hero-bio">I spend my free time on Twitter and forums like LessWrong arguing about pointless things. I enjoy sci-fi and was once ranked top 10 globally in Marvel trivia.</p>
     <nav class="social-row" aria-label="links">
-      <a href="mailto:atharvawal27@gmail.com">email</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/" target="_blank" rel="noopener">github</a> <span class="sep">&middot;</span> <a href="https://www.linkedin.com/in/atharva-w-b0035b214/" target="_blank" rel="noopener">linkedin</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/Atharva2099" target="_blank" rel="noopener">hf</a> <span class="sep">&middot;</span> <a href="https://scholar.google.com/citations?user=GWK_97AAAAAJ&amp;hl=en" target="_blank" rel="noopener">scholar</a> <span class="sep">&middot;</span> <a href="https://atharva2099.github.io/280CharsArentEnough/" target="_blank" rel="noopener">blog</a> <span class="sep">&middot;</span> <a href="https://www.goodreads.com/user/show/200715372-reader" target="_blank" rel="noopener">goodreads</a>
+      <a href="mailto:atharvawal27@gmail.com" data-goatcounter-click="click-email-top">email</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/" target="_blank" rel="noopener" data-goatcounter-click="click-github">github</a> <span class="sep">&middot;</span> <a href="https://www.linkedin.com/in/atharva-w-b0035b214/" target="_blank" rel="noopener" data-goatcounter-click="click-linkedin">linkedin</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/Atharva2099" target="_blank" rel="noopener" data-goatcounter-click="click-hf">hf</a> <span class="sep">&middot;</span> <a href="https://scholar.google.com/citations?user=GWK_97AAAAAJ&amp;hl=en" target="_blank" rel="noopener" data-goatcounter-click="click-scholar">scholar</a> <span class="sep">&middot;</span> <a href="https://atharva2099.github.io/280CharsArentEnough/" target="_blank" rel="noopener" data-goatcounter-click="click-blog">blog</a> <span class="sep">&middot;</span> <a href="https://www.goodreads.com/user/show/200715372-reader" target="_blank" rel="noopener" data-goatcounter-click="click-goodreads">goodreads</a>
     </nav>
   </div>
 </section>
@@ -531,12 +531,12 @@ footer {
     <div class="entry-meta">mechanistic interpretability &middot; independent study &middot; dec 2026</div>
     <ul class="entry-body">
       <li>olmicro-1.4b gets worse at grade-school math in its last training stage, the one that extends its context window: GSM8K falls from 59.0% to 50.0% on the full test set. i wanted to find where in the network that ability went.</li>
-      <li>swapping layers between checkpoints narrowed it to the MLPs in the first four layers. i then searched for individual neurons to copy back from the earlier checkpoint, using the grafting approach from <a href="https://arxiv.org/abs/2302.06600" target="_blank" rel="noopener" data-kind="paper" data-title="task-specific skill localization in fine-tuned language models" data-note="the grafting method i used to search for the neurons.">Panigrahi et al. 2023</a>.</li>
+      <li>swapping layers between checkpoints narrowed it to the MLPs in the first four layers. i then searched for individual neurons to copy back from the earlier checkpoint, using the grafting approach from <a href="https://arxiv.org/abs/2302.06600" target="_blank" rel="noopener" data-kind="paper" data-title="task-specific skill localization in fine-tuned language models" data-note="the grafting method i used to search for the neurons." data-goatcounter-click="click-olmicro-panigrahi-paper">Panigrahi et al. 2023</a>.</li>
       <li>copying back 8,192 neurons, about 2% of the weights, recovers nearly all of the drop (58.4%). a second search with a different seed and different training problems reproduced it. MMLU, HellaSwag and passkey retrieval out to 62k tokens held; variable tracking dipped for the second search's graft.</li>
       <li>the search target mattered: neurons chosen to match the earlier checkpoint's predictions worked, while neurons chosen to maximize the likelihood of the correct solution did nothing. a follow-up asking whether specific mistakes travel with the donor checkpoint ended as a preliminary negative result.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://github.com/Atharva2099/AI-safety-Research/tree/main/src/pythia-neuron-growth" target="_blank" rel="noopener" data-kind="code" data-title="AI-safety-Research" data-note="scripts for the layer swaps, neuron searches and evals.">code</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/AI-safety-Research/blob/main/docs/neuron-growth-plan.md" target="_blank" rel="noopener" data-kind="notes" data-title="neuron growth plan" data-note="working notes: hypotheses, limitations and next steps.">notes</a>
+      <a href="https://github.com/Atharva2099/AI-safety-Research/tree/main/src/pythia-neuron-growth" target="_blank" rel="noopener" data-kind="code" data-title="AI-safety-Research" data-note="scripts for the layer swaps, neuron searches and evals." data-goatcounter-click="click-olmicro-code">code</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/AI-safety-Research/blob/main/docs/neuron-growth-plan.md" target="_blank" rel="noopener" data-kind="notes" data-title="neuron growth plan" data-note="working notes: hypotheses, limitations and next steps." data-goatcounter-click="click-olmicro-notes">notes</a>
     </div>
     </div>
   </div>
@@ -547,12 +547,12 @@ footer {
     <div class="entry-meta">mechanistic interpretability &middot; 2026</div>
     <ul class="entry-body">
       <li>i wanted to explore whether models have a shared representation for political ideas across different architectures, languages, and layers.</li>
-      <li>curated a multilingual dataset from Anthropic's <a href="https://huggingface.co/datasets/Anthropic/llm_global_opinions" target="_blank" rel="noopener" data-kind="dataset" data-title="GlobalOpinionQA" data-note="survey questions on global issues, from the world values survey and pew.">llm_global_opinions</a>, filtered 2,556 questions down to 580 suitable for probing, converted them into labelled statements, and translated them into English, Hindi, Marathi, German, Spanish, and Mandarin using Gemini 3.5 Flash Lite.</li>
+      <li>curated a multilingual dataset from Anthropic's <a href="https://huggingface.co/datasets/Anthropic/llm_global_opinions" target="_blank" rel="noopener" data-kind="dataset" data-title="GlobalOpinionQA" data-note="survey questions on global issues, from the world values survey and pew." data-goatcounter-click="click-crosslingual-dataset">llm_global_opinions</a>, filtered 2,556 questions down to 580 suitable for probing, converted them into labelled statements, and translated them into English, Hindi, Marathi, German, Spanish, and Mandarin using Gemini 3.5 Flash Lite.</li>
       <li>ran five models from different families on these statements, captured residual stream activations across layers, and trained linear probes. best within-language accuracies ranged from 81.03% to 86.55%, usually peaking around the middle layers depending on the model.</li>
       <li>trained probes in one language and tested them on the other five: average cross-language accuracy was 68.89% for OLMo 3, 67.72% for Ministral, 81.45% for Gemma 2, and 78.24% for Qwen 3.5. Gemma and Qwen showed much stronger transfer than OLMo and Ministral: representations appear to be shared across languages, but the alignment varies significantly across architectures.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://medium.com/@atharva2099/are-political-probes-polyglots-58c1fe462183" target="_blank" rel="noopener" data-kind="writeup" data-title="are political probes polyglots?" data-note="how the probes were built, and how well they carry across languages.">writeup</a>
+      <a href="https://medium.com/@atharva2099/are-political-probes-polyglots-58c1fe462183" target="_blank" rel="noopener" data-kind="writeup" data-title="are political probes polyglots?" data-note="how the probes were built, and how well they carry across languages." data-goatcounter-click="click-crosslingual-writeup">writeup</a>
     </div>
     </div>
   </div>
@@ -566,7 +566,7 @@ footer {
       <li>uniform SFT on reasoning traces dropped GSM8K from 85.5% to 74.5%. pivot-weighted SFT recovered it to 80%. the null result is the point: naive distillation on reasoning traces actively hurts, which isn't obvious from the literature.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener" data-kind="code" data-title="PivotRL" data-note="distilling kimi k2.5 into gemma 4, with extra weight on pivot steps.">code</a>
+      <a href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener" data-kind="code" data-title="PivotRL" data-note="distilling kimi k2.5 into gemma 4, with extra weight on pivot steps." data-goatcounter-click="click-pivotrl-code">code</a>
     </div>
     </div>
   </div>
@@ -581,7 +581,7 @@ footer {
       <li>it still loses often. but watching one number determine whether it rushes or cowers was the clearest lesson i've had in how objectives shape behavior.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://medium.com/@atharva2099/how-i-turned-competitive-pokemon-into-an-rl-environment-for-llms-176cdf40b010" target="_blank" rel="noopener" data-kind="writeup" data-title="how i turned competitive pok&eacute;mon into an rl environment for llms" data-note="the full story, from invalid json to reward shaping.">writeup</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/Hardread" target="_blank" rel="noopener" data-kind="code" data-title="Hardread" data-note="agents for pok&eacute;mon battles, the card game and rpg speedruns.">code</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/spaces/Atharva2099/WolfeClick" target="_blank" rel="noopener" data-kind="demo" data-title="OpenEnv-WolfeClick" data-note="the battle environment, running on hugging face.">hf space</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/Atharva2099/openenv-smogon-rl" target="_blank" rel="noopener" data-kind="model" data-title="openenv-smogon-rl" data-note="a lora on qwen3-4b, trained with grpo to play showdown battles.">model</a>
+      <a href="https://medium.com/@atharva2099/how-i-turned-competitive-pokemon-into-an-rl-environment-for-llms-176cdf40b010" target="_blank" rel="noopener" data-kind="writeup" data-title="how i turned competitive pok&eacute;mon into an rl environment for llms" data-note="the full story, from invalid json to reward shaping." data-goatcounter-click="click-pokemon-writeup">writeup</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/Hardread" target="_blank" rel="noopener" data-kind="code" data-title="Hardread" data-note="agents for pok&eacute;mon battles, the card game and rpg speedruns." data-goatcounter-click="click-pokemon-code">code</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/spaces/Atharva2099/WolfeClick" target="_blank" rel="noopener" data-kind="demo" data-title="OpenEnv-WolfeClick" data-note="the battle environment, running on hugging face." data-goatcounter-click="click-pokemon-hf-space">hf space</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/Atharva2099/openenv-smogon-rl" target="_blank" rel="noopener" data-kind="model" data-title="openenv-smogon-rl" data-note="a lora on qwen3-4b, trained with grpo to play showdown battles." data-goatcounter-click="click-pokemon-model">model</a>
     </div>
     </div>
   </div>
@@ -596,7 +596,7 @@ footer {
       <li>concept to working demo in 12 hours.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://github.com/Shreyas-Yadav/Live-Caster" target="_blank" rel="noopener" data-kind="code" data-title="Live-Caster" data-note="watches a shared screen and calls the game out loud.">code</a>
+      <a href="https://github.com/Shreyas-Yadav/Live-Caster" target="_blank" rel="noopener" data-kind="code" data-title="Live-Caster" data-note="watches a shared screen and calls the game out loud." data-goatcounter-click="click-livecaster-code">code</a>
     </div>
     </div>
   </div>
@@ -622,16 +622,16 @@ footer {
   <div class="section-head"><h2 class="section-title">PUBLICATIONS</h2></div>
   <ul class="pubs">
     <li>
-      <a class="pub-title" href="https://openreview.net/forum?id=hlLIpJfLZD" target="_blank" rel="noopener">remote sympathetic arousal estimation from facial video: zero-shot transfer across stressor and sensor types<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="pub-title" href="https://openreview.net/forum?id=hlLIpJfLZD" target="_blank" rel="noopener" data-goatcounter-click="click-paper-arousal">remote sympathetic arousal estimation from facial video: zero-shot transfer across stressor and sensor types<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="entry-meta">m. vazeer shah, <b>a. walawalkar</b>, m. j. hagan, k. okada &middot; ieee bhi 2026 &middot; accepted</div>
     </li>
     <li>
-      <a class="pub-title" href="https://pubs.aip.org/aip/acp/article-abstract/3475/1/030004/3388136/Rainfall-data-assisted-flood-alert-system-using" target="_blank" rel="noopener">rainfall data assisted flood alert system using deep learning and iot<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="pub-title" href="https://pubs.aip.org/aip/acp/article-abstract/3475/1/030004/3388136/Rainfall-data-assisted-flood-alert-system-using" target="_blank" rel="noopener" data-goatcounter-click="click-paper-flood">rainfall data assisted flood alert system using deep learning and iot<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="entry-meta">s. khatri, p. k. rajani, r. mathew, <b>a. walawalkar</b>, p. patil &middot; aip conference proceedings 3475, 030004 (2026)</div>
       <div class="entry-meta pub-note">bachelors thesis &middot; also filed as indian patent application 202421045867 (published sep 2024, not granted)</div>
     </li>
     <li>
-      <a class="pub-title" href="https://ijisae.org/index.php/IJISAE/article/view/5232" target="_blank" rel="noopener">a comparative analysis of machine learning techniques for detecting credit card fraud<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="pub-title" href="https://ijisae.org/index.php/IJISAE/article/view/5232" target="_blank" rel="noopener" data-goatcounter-click="click-paper-fraud">a comparative analysis of machine learning techniques for detecting credit card fraud<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="entry-meta">p. k. rajani, r. mathew, <b>a. walawalkar</b>, p. patil, u. shirode, a. gaadhe &middot; ijisae 12(3), 146&ndash;153 (2024)</div>
     </li>
   </ul>
@@ -678,7 +678,7 @@ footer {
       <div class="contact-h">let's talk.</div>
     </div>
     <p class="contact-sub">i'm looking for research roles in mechanistic interpretability, ai safety and post-training. i'm especially interested in work that makes model behavior more legible, more steerable, and more robust to imperfect objectives.<br><br>if you're working on these questions, i'd be glad to talk.</p>
-    <a class="contact-email" href="mailto:atharvawal27@gmail.com">atharvawal27@gmail.com</a>
+    <a class="contact-email" href="mailto:atharvawal27@gmail.com" data-goatcounter-click="click-email-contact">atharvawal27@gmail.com</a>
   </div>
 </section>
 
@@ -1110,5 +1110,10 @@ function initWatercolor(opts) {
   })();
 })();
 </script>
+<!-- visit and click counts: no cookies, fixed version checked by hash -->
+<script data-goatcounter="https://atharva2099.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
