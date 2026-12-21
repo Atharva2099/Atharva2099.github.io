@@ -5,14 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>atharva walawalkar</title>
-<meta name="description" content="ai research · post-training · alignment — rl, interpretability, and making model behavior more legible and more steerable.">
+<meta name="description" content="ai research · post-training · alignment: rl, interpretability, and making model behavior more legible and more steerable.">
 <link rel="canonical" href="https://atharva2099.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="atharva walawalkar">
-<meta property="og:description" content="ai research · post-training · alignment — rl, interpretability, and making model behavior more legible and more steerable.">
+<meta property="og:description" content="ai research · post-training · alignment: rl, interpretability, and making model behavior more legible and more steerable.">
 <meta property="og:url" content="https://atharva2099.github.io/">
 <meta property="og:site_name" content="atharva walawalkar">
-<meta property="og:image" content="https://atharva2099.github.io/assets/og.png">
+<meta property="og:image" content="https://atharva2099.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A watercolor of Mt. Tam above a sea of fog, with a painted portrait and the name atharva walawalkar">
@@ -51,10 +51,11 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<!-- display faces, subset to the letters they draw: the name (both scripts), section titles, "let's talk."
-     if a heading gains a new letter, add it to text= or it falls back to the system font -->
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Tiro+Devanagari+Marathi&display=swap&text=aehklrstvw'.%20ABCDEIJLNOPRSTUX%E0%A4%85%E0%A4%A5%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B2%E0%A4%95" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Lora&display=swap" rel="stylesheet">
+<!-- display faces, subset to the letters they draw: the name (both scripts), section titles, "let's talk.",
+     plus lora italic for the one emphasised word ("where") and lora 500 for "a. walawalkar" in the citations.
+     if a heading, an <em> or a citation <b> gains a new letter, add it to text= or it falls back to another font -->
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lora:ital,wght@0,500;1,400&family=Tiro+Devanagari+Marathi&display=swap&text=aehklrstvw'.%20ABCDEHIJLNOPRSTUX%E0%A4%85%E0%A4%A5%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B2%E0%A4%95" rel="stylesheet">
 <style>
 
 /* ═══════════════════════════════════════════
@@ -62,9 +63,9 @@
    ═══════════════════════════════════════════ */
 :root {
   --paper:   #F1E6CF;
-  --paper-2: #E9DCBF;
+  --card:    #EBDFC3;
   --ink:     #1E1B18;
-  --ink-3:   #6B6255;
+  --ink-3:   #5F574B;
   --red:     #D9412B;
   --red-ink: #BF3420;   /* darker accent for small text (AA on paper) */
   --ochre:   #E0A93B;
@@ -85,7 +86,7 @@
 
 [data-theme="dark"] {
   --paper:   #1B1915;
-  --paper-2: #24211C;
+  --card:    #2C2822;
   --ink:     #EDE3CC;
   --ink-3:   #A69D8C;
   --red:     #E5553F;
@@ -250,7 +251,7 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
   font-family: var(--f-display); font-weight: 400;
   font-size: clamp(24px, 5.4vw, 32px); line-height: 1.3;
   color: var(--ink);
-  min-height: 1.6em;
+  min-height: 1.6em; white-space: nowrap;
 }
 .name .deva { font-family: var(--f-deva); font-size: 1.12em; }
 .name .caret {
@@ -280,6 +281,9 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
   line-height: 2.1;
   color: var(--ink);
 }
+/* small mono links: an invisible pad makes them easier to tap without moving anything */
+.social-row a, .entry-links a { position: relative; white-space: nowrap; }
+.social-row a::after, .entry-links a::after { content: ''; position: absolute; inset: -5px -6px; }
 .social-row .sep, .entry-links .sep { color: var(--red-ink); margin: 0 9px; }
 
 /* ═══════════════════════════════════════════
@@ -318,11 +322,6 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
   font-family: var(--f-serif); font-weight: 600;
   font-size: 22px; line-height: 1.28; color: var(--ink);
 }
-/* the number is not shown; keep it for screen readers */
-.num {
-  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
 
 /* credential label: always-on wash, no box */
 .cred {
@@ -335,8 +334,8 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
 }
 
 .entry-meta {
-  font-family: var(--f-mono); font-size: 13px; color: var(--ink-3);
-  margin-top: 8px; letter-spacing: .02em; line-height: 1.6;
+  font-size: 14.5px; color: var(--ink-3);
+  margin-top: 6px; line-height: 1.6; word-spacing: .08em; text-wrap: pretty;
 }
 
 .entry-body { margin-top: 14px; list-style: none; }
@@ -350,8 +349,8 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
   background: var(--red); transform: rotate(-24deg); opacity: .9;
 }
 
-/* inline links keep a quiet underline under the wash */
-.entry-body a {
+/* text links keep a quiet underline under the wash, so they read as links without hover */
+.entry-body a, .social-row a, .entry-links a, .contact-email {
   color: var(--ink);
   text-decoration: underline; text-decoration-color: var(--ink-3);
   text-decoration-thickness: 1px; text-underline-offset: 3px;
@@ -366,6 +365,24 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--red); outline-
   margin-top: 16px; font-family: var(--f-mono); font-size: 13px;
   color: var(--ink); letter-spacing: .04em; line-height: 2.1;
 }
+
+/* ═══════════════════════════════════════════
+   LINK CARD — a small index card shown when a link with data-note is hovered or focused
+   ═══════════════════════════════════════════ */
+.link-card {
+  position: absolute; z-index: 2; left: 0; top: 0; width: 300px; max-width: calc(100vw - 24px);
+  padding: 13px 16px 12px; border: 1px dashed var(--ink-3); border-radius: 3px;
+  background: var(--card); box-shadow: 0 8px 22px -8px rgba(40, 28, 8, .4);
+  pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(4px);
+  transition: opacity .16s ease, transform .16s ease, visibility 0s .16s;
+}
+.link-card.on { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.link-card span { display: block; }
+.lc-title { font-family: var(--f-serif); font-weight: 600; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.link-card .lc-title:empty { display: none; }
+.lc-title:empty + .lc-note { margin-top: 0; }
+.lc-note { font-size: 14px; line-height: 1.55; margin-top: 5px; }
+.lc-site { font-family: var(--f-mono); font-size: 12px; line-height: 1.5; color: var(--ink-3); margin-top: 9px; }
 
 /* ═══════════════════════════════════════════
    PUBLICATIONS — compact list, one citation per item
@@ -392,8 +409,8 @@ a.pub-title:focus-visible .arr { transform: translate(2px, -2px); }
 }
 .edu-school { color: var(--ink); margin-top: 6px; }
 .edu-detail {
-  font-family: var(--f-mono); font-size: 13px; color: var(--ink-3);
-  margin-top: 8px; letter-spacing: .02em;
+  font-size: 14.5px; color: var(--ink-3);
+  margin-top: 6px; line-height: 1.6; word-spacing: .08em; text-wrap: pretty;
 }
 
 /* ═══════════════════════════════════════════
@@ -402,7 +419,7 @@ a.pub-title:focus-visible .arr { transform: translate(2px, -2px); }
 .contact-h {
   font-family: var(--f-display); font-size: 44px; line-height: 1.15; color: var(--ink);
 }
-.contact-sub { margin-top: 10px; line-height: 1.78; }
+.contact-sub { margin-top: 20px; line-height: 1.78; }
 .contact-email {
   display: inline-block; margin-top: 22px;
   font-family: var(--f-mono); font-size: 14px; color: var(--ink); letter-spacing: .02em;
@@ -494,6 +511,7 @@ footer {
   </div>
 </header>
 
+<main>
 <!-- HERO -->
 <section class="hero">
   <div class="hero-text">
@@ -511,53 +529,53 @@ footer {
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">01</span><a class="tl" href="https://github.com/Atharva2099/AI-safety-Research/tree/main/src/pythia-neuron-growth" target="_blank" rel="noopener">patching math back into olmicro<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <h3 class="entry-title"><a class="tl" href="https://github.com/Atharva2099/AI-safety-Research/tree/main/src/pythia-neuron-growth" target="_blank" rel="noopener" data-kind="code" data-title="AI-safety-Research" data-note="scripts for the layer swaps, neuron searches and evals.">patching math back into olmicro<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
     <div class="entry-meta">mechanistic interpretability &middot; independent study &middot; dec 2026</div>
     <ul class="entry-body">
       <li>olmicro-1.4b gets worse at grade-school math in its last training stage, the one that extends its context window: GSM8K falls from 59.0% to 50.0% on the full test set. i wanted to find where in the network that ability went.</li>
-      <li>swapping layers between checkpoints narrowed it to the MLPs in the first four layers. i then searched for individual neurons to copy back from the earlier checkpoint, using the grafting approach from <a href="https://arxiv.org/abs/2302.06600" target="_blank" rel="noopener">Panigrahi et al. 2023</a>.</li>
+      <li>swapping layers between checkpoints narrowed it to the MLPs in the first four layers. i then searched for individual neurons to copy back from the earlier checkpoint, using the grafting approach from <a href="https://arxiv.org/abs/2302.06600" target="_blank" rel="noopener" data-kind="paper" data-title="task-specific skill localization in fine-tuned language models" data-note="the grafting method i used to search for the neurons.">Panigrahi et al. 2023</a>.</li>
       <li>copying back 8,192 neurons, about 2% of the weights, recovers nearly all of the drop (58.4%). a second search with a different seed and different training problems reproduced it. MMLU, HellaSwag and passkey retrieval out to 62k tokens held; variable tracking dipped for the second search's graft.</li>
       <li>the search target mattered: neurons chosen to match the earlier checkpoint's predictions worked, while neurons chosen to maximize the likelihood of the correct solution did nothing. a follow-up asking whether specific mistakes travel with the donor checkpoint ended as a preliminary negative result.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://github.com/Atharva2099/AI-safety-Research/tree/main/src/pythia-neuron-growth" target="_blank" rel="noopener">code</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/AI-safety-Research/blob/main/docs/neuron-growth-plan.md" target="_blank" rel="noopener">notes</a>
+      <a href="https://github.com/Atharva2099/AI-safety-Research/tree/main/src/pythia-neuron-growth" target="_blank" rel="noopener" data-kind="code" data-title="AI-safety-Research" data-note="scripts for the layer swaps, neuron searches and evals.">code</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/AI-safety-Research/blob/main/docs/neuron-growth-plan.md" target="_blank" rel="noopener" data-kind="notes" data-title="neuron growth plan" data-note="working notes: hypotheses, limitations and next steps.">notes</a>
     </div>
     </div>
   </div>
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">02</span><a class="tl" href="https://medium.com/@atharva2099/are-political-probes-polyglots-58c1fe462183" target="_blank" rel="noopener">cross-lingual representation geometry and layerwise probing<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <h3 class="entry-title"><a class="tl" href="https://medium.com/@atharva2099/are-political-probes-polyglots-58c1fe462183" target="_blank" rel="noopener" data-kind="writeup" data-title="are political probes polyglots?" data-note="how the probes were built, and how well they carry across languages.">cross-lingual representation geometry and layerwise probing<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
     <div class="entry-meta">mechanistic interpretability &middot; 2026</div>
     <ul class="entry-body">
       <li>i wanted to explore whether models have a shared representation for political ideas across different architectures, languages, and layers.</li>
-      <li>curated a multilingual dataset from Anthropic's <a href="https://huggingface.co/datasets/Anthropic/llm_global_opinions" target="_blank" rel="noopener">llm_global_opinions</a>, filtered 2,556 questions down to 580 suitable for probing, converted them into labelled statements, and translated them into English, Hindi, Marathi, German, Spanish, and Mandarin using Gemini 3.5 Flash Lite.</li>
+      <li>curated a multilingual dataset from Anthropic's <a href="https://huggingface.co/datasets/Anthropic/llm_global_opinions" target="_blank" rel="noopener" data-kind="dataset" data-title="GlobalOpinionQA" data-note="survey questions on global issues, from the world values survey and pew.">llm_global_opinions</a>, filtered 2,556 questions down to 580 suitable for probing, converted them into labelled statements, and translated them into English, Hindi, Marathi, German, Spanish, and Mandarin using Gemini 3.5 Flash Lite.</li>
       <li>ran five models from different families on these statements, captured residual stream activations across layers, and trained linear probes. best within-language accuracies ranged from 81.03% to 86.55%, usually peaking around the middle layers depending on the model.</li>
-      <li>trained probes in one language and tested them on the other five: average cross-language accuracy was 68.89% for OLMo 3, 67.72% for Ministral, 81.45% for Gemma 2, and 78.24% for Qwen 3.5. Gemma and Qwen showed much stronger transfer than OLMo and Ministral—representations appear to be shared across languages, but the alignment varies significantly across architectures.</li>
+      <li>trained probes in one language and tested them on the other five: average cross-language accuracy was 68.89% for OLMo 3, 67.72% for Ministral, 81.45% for Gemma 2, and 78.24% for Qwen 3.5. Gemma and Qwen showed much stronger transfer than OLMo and Ministral: representations appear to be shared across languages, but the alignment varies significantly across architectures.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://medium.com/@atharva2099/are-political-probes-polyglots-58c1fe462183" target="_blank" rel="noopener">writeup</a>
+      <a href="https://medium.com/@atharva2099/are-political-probes-polyglots-58c1fe462183" target="_blank" rel="noopener" data-kind="writeup" data-title="are political probes polyglots?" data-note="how the probes were built, and how well they carry across languages.">writeup</a>
     </div>
     </div>
   </div>
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">03</span><a class="tl" href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener">pivotrl: pivot-weighted reasoning distillation<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <h3 class="entry-title"><a class="tl" href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener" data-kind="code" data-title="PivotRL" data-note="distilling kimi k2.5 into gemma 4, with extra weight on pivot steps.">pivotrl: pivot-weighted reasoning distillation<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
     <div class="entry-meta">reasoning post-training &middot; ongoing 2026</div>
     <ul class="entry-body">
       <li>not all tokens in a reasoning trace are equally worth learning from. i detect high-loss pivot points in Kimi K2.5 traces and up-weight them when distilling into Gemma 4.</li>
       <li>uniform SFT on reasoning traces dropped GSM8K from 85.5% to 74.5%. pivot-weighted SFT recovered it to 80%. the null result is the point: naive distillation on reasoning traces actively hurts, which isn't obvious from the literature.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener">code</a>
+      <a href="https://github.com/Atharva2099/PivotRL" target="_blank" rel="noopener" data-kind="code" data-title="PivotRL" data-note="distilling kimi k2.5 into gemma 4, with extra weight on pivot steps.">code</a>
     </div>
     </div>
   </div>
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">04</span><a class="tl" href="https://medium.com/@atharva2099/how-i-turned-competitive-pokemon-into-an-rl-environment-for-llms-176cdf40b010" target="_blank" rel="noopener">wolfeclick: pok&eacute;mon rl with grpo<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <h3 class="entry-title"><a class="tl" href="https://medium.com/@atharva2099/how-i-turned-competitive-pokemon-into-an-rl-environment-for-llms-176cdf40b010" target="_blank" rel="noopener" data-kind="writeup" data-title="how i turned competitive pok&eacute;mon into an rl environment for llms" data-note="the full story, from invalid json to reward shaping.">wolfeclick: pok&eacute;mon rl with grpo<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
     <div class="entry-meta">rl for games &middot; mar 2026</div>
     <ul class="entry-body">
       <li>i wanted to train LLMs for long-horizon reasoning under hidden information. Pok&eacute;mon fits: you don't see the full opponent team, and a decision on turn two still matters at turn fifteen.</li>
@@ -565,14 +583,14 @@ footer {
       <li>it still loses often. but watching one number determine whether it rushes or cowers was the clearest lesson i've had in how objectives shape behavior.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://medium.com/@atharva2099/how-i-turned-competitive-pokemon-into-an-rl-environment-for-llms-176cdf40b010" target="_blank" rel="noopener">writeup</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/Hardread" target="_blank" rel="noopener">code</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/spaces/Atharva2099/WolfeClick" target="_blank" rel="noopener">hf space</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/Atharva2099/openenv-smogon-rl" target="_blank" rel="noopener">model</a>
+      <a href="https://medium.com/@atharva2099/how-i-turned-competitive-pokemon-into-an-rl-environment-for-llms-176cdf40b010" target="_blank" rel="noopener" data-kind="writeup" data-title="how i turned competitive pok&eacute;mon into an rl environment for llms" data-note="the full story, from invalid json to reward shaping.">writeup</a> <span class="sep">&middot;</span> <a href="https://github.com/Atharva2099/Hardread" target="_blank" rel="noopener" data-kind="code" data-title="Hardread" data-note="agents for pok&eacute;mon battles, the card game and rpg speedruns.">code</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/spaces/Atharva2099/WolfeClick" target="_blank" rel="noopener" data-kind="demo" data-title="OpenEnv-WolfeClick" data-note="the battle environment, running on hugging face.">hf space</a> <span class="sep">&middot;</span> <a href="https://huggingface.co/Atharva2099/openenv-smogon-rl" target="_blank" rel="noopener" data-kind="model" data-title="openenv-smogon-rl" data-note="a lora on qwen3-4b, trained with grpo to play showdown battles.">model</a>
     </div>
     </div>
   </div>
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">05</span><a class="tl" href="https://github.com/Shreyas-Yadav/Live-Caster" target="_blank" rel="noopener">commentator: real-time ai game caster<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="cred">3rd place &middot; $20k</span></h3>
+    <h3 class="entry-title"><a class="tl" href="https://github.com/Shreyas-Yadav/Live-Caster" target="_blank" rel="noopener" data-kind="code" data-title="Live-Caster" data-note="watches a shared screen and calls the game out loud.">commentator: real-time ai game caster<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="cred">3rd place &middot; $20k</span></h3>
     <div class="entry-meta">multimodal voice agent &middot; google gemini 3 hackathon &middot; dec 2025</div>
     <ul class="entry-body">
       <li>most ai commentary tools just caption everything. the real job is knowing what's worth saying, not describing what happened.</li>
@@ -580,7 +598,7 @@ footer {
       <li>concept to working demo in 12 hours.</li>
     </ul>
     <div class="entry-links">
-      <a href="https://github.com/Shreyas-Yadav/Live-Caster" target="_blank" rel="noopener">code</a>
+      <a href="https://github.com/Shreyas-Yadav/Live-Caster" target="_blank" rel="noopener" data-kind="code" data-title="Live-Caster" data-note="watches a shared screen and calls the game out loud.">code</a>
     </div>
     </div>
   </div>
@@ -592,7 +610,7 @@ footer {
 
   <div class="entry">
     <div class="entry-main">
-    <h3 class="entry-title"><span class="num">01</span>adaptive roi selection for remote heart-rate sensing<span class="cred">defended</span></h3>
+    <h3 class="entry-title">adaptive roi selection for remote heart-rate sensing<span class="cred">defended</span></h3>
     <div class="entry-meta">masters thesis &middot; BIDAL lab, sf state &middot; aug 2025&ndash;dec 2026</div>
     <ul class="entry-body">
       <li>can a learned policy choose <em>where</em> on the face to read heart rate from as motion and lighting change, instead of relying on a fixed region? defended in december 2026; details and results will follow publication.</li>
@@ -606,16 +624,16 @@ footer {
   <div class="section-head"><h2 class="section-title">PUBLICATIONS</h2></div>
   <ul class="pubs">
     <li>
-      <a class="pub-title" href="https://openreview.net/forum?id=hlLIpJfLZD" target="_blank" rel="noopener">remote sympathetic arousal estimation from facial video: zero-shot transfer across stressor and sensor types<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="pub-title" href="https://openreview.net/forum?id=hlLIpJfLZD" target="_blank" rel="noopener" data-kind="paper" data-note="estimating stress arousal from face video, tested on stressors and sensors it was not trained on.">remote sympathetic arousal estimation from facial video: zero-shot transfer across stressor and sensor types<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="entry-meta">m. vazeer shah, <b>a. walawalkar</b>, m. j. hagan, k. okada &middot; ieee bhi 2026 &middot; accepted</div>
     </li>
     <li>
-      <a class="pub-title" href="https://pubs.aip.org/aip/acp/article-abstract/3475/1/030004/3388136/Rainfall-data-assisted-flood-alert-system-using" target="_blank" rel="noopener">rainfall data assisted flood alert system using deep learning and iot<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="pub-title" href="https://pubs.aip.org/aip/acp/article-abstract/3475/1/030004/3388136/Rainfall-data-assisted-flood-alert-system-using" target="_blank" rel="noopener" data-kind="paper" data-note="flood alerts from rainfall data, using deep learning and connected sensors.">rainfall data assisted flood alert system using deep learning and iot<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="entry-meta">s. khatri, p. k. rajani, r. mathew, <b>a. walawalkar</b>, p. patil &middot; aip conference proceedings 3475, 030004 (2026)</div>
       <div class="entry-meta pub-note">bachelors thesis &middot; also filed as indian patent application 202421045867 (published sep 2024, not granted)</div>
     </li>
     <li>
-      <a class="pub-title" href="https://ijisae.org/index.php/IJISAE/article/view/5232" target="_blank" rel="noopener">a comparative analysis of machine learning techniques for detecting credit card fraud<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="pub-title" href="https://ijisae.org/index.php/IJISAE/article/view/5232" target="_blank" rel="noopener" data-kind="paper" data-note="six classifiers compared on imbalanced fraud data with smote.">a comparative analysis of machine learning techniques for detecting credit card fraud<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.2 2.8 M4.2 2.6 L9.4 2.6 L9.4 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="entry-meta">p. k. rajani, r. mathew, <b>a. walawalkar</b>, p. patil, u. shirode, a. gaadhe &middot; ijisae 12(3), 146&ndash;153 (2024)</div>
     </li>
   </ul>
@@ -661,10 +679,12 @@ footer {
     <div class="contact-top">
       <div class="contact-h">let's talk.</div>
     </div>
-    <p class="contact-sub">i'm looking for research roles in post-training, alignment, interpretability, and reinforcement learning. i'm especially interested in work that makes model behavior more legible, more steerable, and more robust to imperfect objectives.<br><br>if you're working on these questions, i'd be glad to talk.</p>
+    <p class="contact-sub">i'm looking for research roles in mechanistic interpretability, ai safety and post-training. i'm especially interested in work that makes model behavior more legible, more steerable, and more robust to imperfect objectives.<br><br>if you're working on these questions, i'd be glad to talk.</p>
     <a class="contact-email" href="mailto:atharvawal27@gmail.com">atharvawal27@gmail.com</a>
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -680,8 +700,7 @@ footer {
    ═══════════════════════════════════════════ */
 // Paints the banner and the portrait from tiny colour samples: big soft washes first, then finer
 // and finer dabs, while a noise overlay fades out, so the picture resolves the way a diffusion
-// model denoises an image. After that the banner only drifts very slowly.
-//
+// model denoises an image. After that nothing redraws until the theme or the size changes.
 
 function initWatercolor(opts) {
   'use strict';
@@ -763,7 +782,7 @@ function initWatercolor(opts) {
 
   // ---- an incremental painter: coarse passes first, each dab = several deformed translucent layers ----
   function painter(ctx, smp, W, H, passes, keep, soft) {
-    var paper = paperRGB(), total = 0, done = 0, p = 0, placed = 0, tries = 0;
+    var paper = paperRGB(), own = seed, total = 0, done = 0, p = 0, placed = 0, tries = 0;
     passes.forEach(function (q) { total += q.n; });
     function nextDab() {
       while (p < passes.length) {
@@ -786,8 +805,11 @@ function initWatercolor(opts) {
     return {
       total: total,
       // paint until `target` dabs are done or the frame's time budget runs out
+      // each painter keeps its own random sequence, so the picture is identical however frames interleave
       step: function (target, deadline) {
+        var shared = seed; seed = own;
         while (done < target && nextDab()) { if (deadline && performance.now() > deadline) break; }
+        own = seed; seed = shared;
         return done >= total;
       }
     };
@@ -798,14 +820,16 @@ function initWatercolor(opts) {
     var fw = canvasAspect / imgAspect; return { v0: 0, fh: 1, fw: fw, u0: (1 - fw) / 2 };
   }
 
+  // Each picture has a current state `s` and, while a repaint is under way, a `next` one that is
+  // painted out of sight and swapped in when finished (so a theme change never replays the intro).
+
   // ---- banner ----
-  var B = { cv: opts.banner, img: null, s: null };
-  function buildBanner() {
+  var B = { cv: opts.banner, img: null, s: null, next: null };
+  function buildBanner(quiet) {
     var cv = B.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
     if (!r.width || !B.img) return;
     var W = r.width, H = r.height;
     lastW = W; lastH = H; // the size this painting was built for; the resize check compares against it
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     seed = 2026;
     var smp;
     try { smp = sampler(B.img, coverCrop(W / H, B.img.naturalWidth / B.img.naturalHeight, opts.bannerFocusY == null ? 0.6 : opts.bannerFocusY)); }
@@ -822,20 +846,26 @@ function initWatercolor(opts) {
     // edge mask: painted blobs, so the picture keeps wet, uneven edges and fades into the page
     var mask = layer(W, H, dpr), mctx = mask.getContext('2d');
     for (var my = 0; my < 3; my++) for (var mx = 0; mx < 9; mx++) {
-      var bx = W * (0.09 + mx * 0.1025), by = H * (0.3 + my * 0.2), br = W * 0.075;
-      var base = deform(circle(bx, by, br, H * 0.22 / br, 12), 2, 0.3);
-      for (var l = 0; l < 18; l++) fillPoly(mctx, deform(base, 3, 0.3), 'rgba(0,0,0,.15)');
+      var bx = W * (0.09 + mx * 0.1025), by = H * (0.37 + my * 0.16), br = W * 0.07;
+      var base = deform(circle(bx, by, br, H * 0.2 / br, 12), 2, 0.26);
+      for (var l = 0; l < 18; l++) fillPoly(mctx, deform(base, 3, 0.26), 'rgba(0,0,0,.15)');
     }
-    B.s = { W: W, H: H, dpr: dpr, content: content, mask: mask, P: P, done: false, dark: isDark() };
-    if (reduce) { P.step(P.total, 0); B.s.done = true; drawBanner(1, 0); }
+    var s = { W: W, H: H, dpr: dpr, content: content, mask: mask, P: P, done: false, dark: isDark() };
+    if (reduce) { P.step(P.total, 0); showBanner(s, true); }
+    else if (quiet && B.s) B.next = s;
+    else showBanner(s, false);
   }
-  function drawBanner(k, t) {
+  function showBanner(s, done) {
+    B.s = s; B.next = null; s.done = done;
+    B.cv.width = Math.round(s.W * s.dpr); B.cv.height = Math.round(s.H * s.dpr);
+    if (done) drawBanner(1);
+  }
+  function drawBanner(k) {
     var s = B.s, ctx = B.cv.getContext('2d'), W = s.W, H = s.H;
     ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
-    var z = reduce ? 1 : 1.035, ox = reduce ? 0 : Math.sin(t * 0.035) * W * 0.012;
     ctx.globalAlpha = s.dark ? 0.9 : 1;
-    ctx.drawImage(s.content, (W - W * z) / 2 + ox, (H - H * z) / 2, W * z, H * z);
+    ctx.drawImage(s.content, 0, 0, W, H);
     // denoising: heavy noise at the start, settling to faint paper grain
     var e = 1 - Math.pow(1 - k, 2), n = 0.6 * Math.pow(1 - e, 1.6);
     ctx.globalCompositeOperation = s.dark ? 'screen' : 'multiply'; ctx.globalAlpha = (s.dark ? 0.04 : 0.08) + n;
@@ -846,14 +876,15 @@ function initWatercolor(opts) {
   }
 
   // ---- portrait ----
-  var F = { cv: opts.face, img: null, s: null };
+  var F = { cv: opts.face, img: null, s: null, next: null };
   var fc = opts.faceCenter || [0.5, 0.38];
-  function buildFace() {
+  function buildFace(quiet) {
     var cv = F.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
     if (!r.width || !F.img) return;
-    var S = r.width; cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr);
-    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    // the intro paints straight onto the page's canvas, a repaint onto a spare one
+    var S = r.width, spare = !!(quiet && F.s && !reduce);
+    if (!spare) { cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr); }
+    var out = spare ? layer(S, S, dpr) : cv, ctx = out.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = 'rgb(' + paperRGB().join(',') + ')'; ctx.fillRect(0, 0, S, S);
     seed = 99;
     var smp;
@@ -872,35 +903,46 @@ function initWatercolor(opts) {
       if (q.face) { var fu = (u - fc[0]) / 0.24, fv = (v - fc[1]) / 0.32; if (fu * fu + fv * fv > 1 && rand() > 0.15) return false; }
       return true;
     }, isDark() ? 0.04 : 0.12);
-    F.s = { S: S, P: P, done: false, dark: isDark() };
-    if (reduce) { P.step(P.total, 0); finishFace(); }
+    var s = { S: S, P: P, cv: out, done: false, dark: isDark() };
+    if (spare) { F.next = s; return; }
+    F.s = s; F.next = null;
+    if (reduce) { P.step(P.total, 0); finishFace(s); }
   }
-  function finishFace() {
-    var s = F.s, ctx = F.cv.getContext('2d');
+  function finishFace(s) {
+    var ctx = s.cv.getContext('2d');
     ctx.globalCompositeOperation = s.dark ? 'screen' : 'multiply'; ctx.globalAlpha = s.dark ? 0.04 : 0.08;
     ctx.drawImage(noise, 0, 0, s.S, s.S);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; s.done = true;
+    if (s.cv !== F.cv) { // a finished repaint: copy it onto the page
+      F.cv.width = s.cv.width; F.cv.height = s.cv.height; F.cv.getContext('2d').drawImage(s.cv, 0, 0);
+      F.s = s; F.next = null; s.cv = F.cv;
+    }
   }
 
-  // ---- loop ----
-  var T = 0, last = 0, visible = true;
+  // ---- loop: runs only while something is being painted ----
+  var T = 0, last = 0, running = false;
+  function wake() { if (!running && !reduce) { running = true; last = 0; requestAnimationFrame(frame); } }
   function frame(now) {
-    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; T += dt;
-    var deadline = performance.now() + 10;
-    if (B.s && !reduce) {
-      var kb = Math.min(1, T / INTRO);
-      if (!B.s.done) B.s.done = B.s.P.step(Math.floor((1 - Math.pow(1 - kb, 2)) * B.s.P.total), deadline) && kb >= 1;
-      if (visible) drawBanner(kb, T);
+    // real elapsed time, so slow devices finish on schedule; the cap only stops a background tab skipping the intro
+    T += last ? Math.min(0.25, (now - last) / 1000) : 0; last = now;
+    var deadline = performance.now() + 10, busy = false, k, painted;
+    if (B.s && !B.s.done) {
+      k = Math.min(1, T / INTRO);
+      painted = B.s.P.step(Math.floor((1 - Math.pow(1 - k, 2)) * B.s.P.total), deadline);
+      drawBanner(k);
+      if (painted && k >= 1) B.s.done = true; else busy = true;
     }
-    if (F.s && !F.s.done && !reduce) {
-      var kf = Math.min(1, T / (INTRO * 1.1));
-      if (F.s.P.step(Math.floor(kf * F.s.P.total), deadline + 4) && kf >= 1) finishFace();
+    if (F.s && !F.s.done) {
+      k = Math.min(1, T / (INTRO * 1.1));
+      if (F.s.P.step(Math.floor(k * F.s.P.total), deadline + 4) && k >= 1) finishFace(F.s); else busy = true;
     }
-    requestAnimationFrame(frame);
+    if (B.next) { if (B.next.P.step(B.next.P.total, deadline)) showBanner(B.next, true); else busy = true; }
+    if (F.next) { if (F.next.P.step(F.next.P.total, deadline + 4)) finishFace(F.next); else busy = true; }
+    if (busy) requestAnimationFrame(frame); else running = false;
   }
 
-  function build() { T = 0; buildBanner(); buildFace(); }
-  function load(src, cb) { if (!src) return; var i = new Image(); i.onload = function () { cb(i); }; i.src = src; }
+  function build() { buildBanner(true); buildFace(true); wake(); }
+  function load(src, cb) { if (!src) return; var i = new Image(); i.onload = function () { cb(i); wake(); }; i.src = src; }
   load(opts.bannerSrc, function (i) { B.img = i; T = 0; buildBanner(); });
   load(opts.faceSrc, function (i) { F.img = i; buildFace(); });
 
@@ -914,9 +956,7 @@ function initWatercolor(opts) {
       if (Math.abs(r.width - lastW) > 1 || Math.abs(r.height - lastH) > 1) build();
     }, 250);
   }).observe(B.cv);
-  if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(B.cv);
   new MutationObserver(build).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  if (!reduce) requestAnimationFrame(frame);
 }
 
 (function () {
@@ -985,17 +1025,55 @@ function initWatercolor(opts) {
     if (sys.addEventListener) sys.addEventListener('change', onSys); else if (sys.addListener) sys.addListener(onSys);
   }
 
+  /* ── link cards: the text lives in data-kind / data-title / data-note on each link, nothing is fetched ── */
+  (function linkCards() {
+    var links = document.querySelectorAll('a[data-note]'), timer = 0, current = null;
+    var card = document.createElement('div');
+    card.className = 'link-card'; card.id = 'linkCard'; card.setAttribute('role', 'tooltip');
+    card.innerHTML = '<span class="lc-title"></span><span class="lc-note"></span><span class="lc-site"></span>';
+    document.body.appendChild(card);
+
+    function show(a) {
+      hide();
+      current = a;
+      card.children[0].textContent = a.dataset.title || ''; // papers leave it out: the link already is the title
+      card.children[1].textContent = a.dataset.note;
+      card.children[2].textContent = a.dataset.kind + ' \u00b7 ' + a.hostname;
+      a.setAttribute('aria-describedby', 'linkCard');
+      // under the link; above it when there is no room below; never past the side of the window
+      var r = a.getBoundingClientRect(), h = card.offsetHeight, w = card.offsetWidth, vw = root.clientWidth;
+      var top = r.bottom + 8 + h > window.innerHeight && r.top - 8 - h > 0 ? r.top - 8 - h : r.bottom + 8;
+      card.style.left = Math.max(12, Math.min(r.left - 8, vw - w - 12)) + window.scrollX + 'px';
+      card.style.top = top + window.scrollY + 'px';
+      card.classList.add('on');
+    }
+    function hide() {
+      clearTimeout(timer);
+      if (current) current.removeAttribute('aria-describedby');
+      current = null; card.classList.remove('on');
+    }
+    links.forEach(function (a) {
+      // a mouse only: touch has no hover, so a tap just follows the link. the pause skips links merely passed over
+      a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { clearTimeout(timer); timer = setTimeout(show, 140, a); } });
+      a.addEventListener('pointerleave', hide);
+      a.addEventListener('focus', function () { if (a.matches(':focus-visible')) show(a); });
+      a.addEventListener('blur', hide);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  })();
+
   /* ── footer year ── */
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
-  /* ── name typing: marathi first, then english, once; hovering or tapping the name replays it ── */
+  /* ── name typing: english is there from the start; after a moment it retypes itself in marathi and
+     back, once. hovering or tapping the name replays it ── */
   (function brandType() {
     var el = document.getElementById('brandName');
     if (!el) return;
     // respect prefers-reduced-motion: leave the static name in place
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var EN = 'atharva walawalkar', MR = el.dataset.alt || 'अथर्व वालावलकर';
-    var speed = 58, busy = false;
+    var speed = 58, busy = false, auto = 0;
     // split into characters as a reader sees them, so conjuncts like र्व never show half-typed
     var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('mr', { granularity: 'grapheme' }) : null;
     function chars(w) { return seg ? Array.from(seg.segment(w), function (s) { return s.segment; }) : Array.from(w); }
@@ -1014,12 +1092,13 @@ function initWatercolor(opts) {
       for (var i = c.length - 1; i >= 0; i--) { render(c.slice(0, i).join(''), deva, 'on'); await sleep(speed / 2); }
     }
 
-    async function play(first) {
+    async function play() {
+      clearTimeout(auto);
       if (busy) return;
       busy = true;
-      if (!first) await erase(EN, false);
+      await erase(EN, false);
       await type(MR, true);
-      render(MR, true, 'blink'); await sleep(1600);
+      render(MR, true, 'blink'); await sleep(1200);
       await erase(MR, true);
       await type(EN, false);
       render(EN, false, 'blink'); await sleep(1200);
@@ -1027,10 +1106,9 @@ function initWatercolor(opts) {
       busy = false;
     }
 
-    render('', false, 'on');
-    play(true);
-    el.addEventListener('mouseenter', function () { play(false); });
-    el.addEventListener('click', function () { play(false); });
+    auto = setTimeout(play, 3000);
+    el.addEventListener('mouseenter', play);
+    el.addEventListener('click', play);
   })();
 })();
 </script>
