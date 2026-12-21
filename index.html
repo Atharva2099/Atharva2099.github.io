@@ -5,11 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>atharva walawalkar</title>
-<meta name="description" content="ai research · post-training · alignment: rl, interpretability, and making model behavior more legible and more steerable.">
+<meta name="description" content="interpretability, safety and post-training: making model behavior more legible and more steerable.">
 <link rel="canonical" href="https://atharva2099.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="atharva walawalkar">
-<meta property="og:description" content="ai research · post-training · alignment: rl, interpretability, and making model behavior more legible and more steerable.">
+<meta property="og:description" content="interpretability, safety and post-training: making model behavior more legible and more steerable.">
 <meta property="og:url" content="https://atharva2099.github.io/">
 <meta property="og:site_name" content="atharva walawalkar">
 <meta property="og:image" content="https://atharva2099.github.io/assets/og.jpg">
@@ -469,6 +469,11 @@ footer {
   .contact-h { font-size: 30px; }
 }
 
+/* keeps the tagline on one line on 360px phones */
+@media (max-width: 374px) {
+  .tag { letter-spacing: .02em; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -500,7 +505,7 @@ footer {
     <span id="brandName" data-alt="अथर्व वालावलकर" aria-hidden="true">atharva walawalkar</span>
   </h1>
   <div class="tag-row">
-    <div class="tag">ai research &middot; post-training &middot; alignment</div>
+    <div class="tag">interpretability &middot; safety &middot; post-training</div>
   </div>
 </header>
 
